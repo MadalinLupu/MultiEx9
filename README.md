@@ -1,104 +1,104 @@
 ﻿# MultiEx9 - Application React Native avec Supabase
 
-Application React Native (Expo) dÃ©montrant l'intÃ©gration avec Supabase, avec validation Zod.
+Application React Native (Expo) démontrant l'intégration avec Supabase, avec validation Zod.
 
 ## Architecture
 
-\\\
-Application React Native â†’ Supabase (Backend as a Service)
-\\\
+```
+Application React Native → Supabase (Backend as a Service)
+```
 
-## FonctionnalitÃ©s
+## Fonctionnalités
 
 - Liste des articles avec chargement asynchrone
-- CrÃ©ation d'articles avec validation Zod
-- Mise Ã  jour du statut de publication
+- Création d'articles avec validation Zod
+- Mise à jour du statut de publication
 - Suppression d'articles
-- Gestion des Ã©tats : chargement, erreur, donnÃ©es
-- Validation cÃ´tÃ© client avec Zod
+- Gestion des états : chargement, erreur, données
+- Validation côté client avec Zod
 
 ## Installation
 
-\\\ash
+```bash
 npm install
-\\\
+```
 
 ## Configuration
 
-1. CrÃ©ez un fichier \.env\ Ã  la racine du projet :
-\\\env
+1. Créez un fichier `.env` à la racine du projet :
+```env
 EXPO_PUBLIC_SUPABASE_URL=https://votre-projet.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=votre_cle_anon_ici
-\\\
+```
 
-2. CrÃ©ez la table \rticles\ dans Supabase (voir \SUPABASE_SETUP.md\ pour les instructions dÃ©taillÃ©es)
+2. Créez la table `articles` dans Supabase (voir `SUPABASE_SETUP.md` pour les instructions détaillées)
 
-## DÃ©marrage
+## Démarrage
 
-\\\ash
+```bash
 npm start
-\\\
+```
 
 Puis choisissez votre plateforme :
-- \\ pour Android
-- \i\ pour iOS
-- \w\ pour Web
+- `a` pour Android
+- `i` pour iOS
+- `w` pour Web
 
 ## Structure du projet
 
-\\\
+```
 MultiEx9/
-â”œâ”€â”€ api/
-â”‚   â””â”€â”€ articles.js       # Client API Supabase avec validation Zod
-â”œâ”€â”€ lib/
-â”‚   â””â”€â”€ supabase.js       # Configuration du client Supabase
-â”œâ”€â”€ screens/
-â”‚   â””â”€â”€ ArticlesScreen.js # Ã‰cran principal avec gestion d'Ã©tats
-â”œâ”€â”€ ui/
-â”‚   â”œâ”€â”€ Screen.js         # Composant conteneur avec dÃ©filement
-â”‚   â”œâ”€â”€ AppText.js        # Composant texte avec variantes
-â”‚   â”œâ”€â”€ AppButton.js      # Composant bouton rÃ©utilisable
-â”‚   â””â”€â”€ Card.js           # Composant carte pour le contenu
-â”œâ”€â”€ schemas.js            # SchÃ©mas Zod pour validation client
-â”œâ”€â”€ App.js                # Point d'entrÃ©e de l'application
-â”œâ”€â”€ package.json          # DÃ©pendances React Native
-â””â”€â”€ SUPABASE_SETUP.md     # Guide de configuration Supabase
-\\\
+├── api/
+│   └── articles.js       # Client API Supabase avec validation Zod
+├── lib/
+│   └── supabase.js       # Configuration du client Supabase
+├── screens/
+│   └── ArticlesScreen.js # Écran principal avec gestion d'états
+├── ui/
+│   ├── Screen.js         # Composant conteneur avec défilement
+│   ├── AppText.js        # Composant texte avec variantes
+│   ├── AppButton.js      # Composant bouton réutilisable
+│   └── Card.js           # Composant carte pour le contenu
+├── schemas.js            # Schémas Zod pour validation client
+├── App.js                # Point d'entrée de l'application
+├── package.json          # Dépendances React Native
+└── SUPABASE_SETUP.md     # Guide de configuration Supabase
+```
 
-## Base de donnÃ©es Supabase
+## Base de données Supabase
 
-Ce projet utilise Supabase comme backend. Les opÃ©rations CRUD sont gÃ©rÃ©es directement depuis l'application via le client Supabase.
+Ce projet utilise Supabase comme backend. Les opérations CRUD sont gérées directement depuis l'application via le client Supabase.
 
-### Table \rticles\
+### Table `articles`
 
 La table contient les colonnes suivantes :
-- \id\ (UUID) : Identifiant unique
-- \	itre\ (TEXT) : Titre de l'article
-- \contenu\ (TEXT) : Contenu de l'article
-- \uteur\ (TEXT) : Nom de l'auteur
-- \publie\ (BOOLEAN) : Statut de publication
-- \date_creation\ (TIMESTAMPTZ) : Date de crÃ©ation
+- `id` (UUID) : Identifiant unique
+- `titre` (TEXT) : Titre de l'article
+- `contenu` (TEXT) : Contenu de l'article
+- `auteur` (TEXT) : Nom de l'auteur
+- `publie` (BOOLEAN) : Statut de publication
+- `date_creation` (TIMESTAMPTZ) : Date de création
 
-Voir \SUPABASE_SETUP.md\ pour les instructions de crÃ©ation de la table.
+Voir `SUPABASE_SETUP.md` pour les instructions de création de la table.
 
 ## Validation Zod
 
-Les schÃ©mas Zod valident les donnÃ©es cÃ´tÃ© client avant l'envoi Ã  Supabase et aprÃ¨s la rÃ©ception.
+Les schémas Zod valident les données côté client avant l'envoi à Supabase et après la réception.
 
-### SchÃ©mas disponibles
+### Schémas disponibles
 
-- \ArticleSchema\ : Structure complÃ¨te d'un article
-- \CreerArticleSchema\ : DonnÃ©es requises pour crÃ©er un article
-- \MettreAJourArticleSchema\ : DonnÃ©es optionnelles pour mettre Ã  jour un article
-- \ListeArticlesSchema\ : Tableau d'articles
+- `ArticleSchema` : Structure complète d'un article
+- `CreerArticleSchema` : Données requises pour créer un article
+- `MettreAJourArticleSchema` : Données optionnelles pour mettre à jour un article
+- `ListeArticlesSchema` : Tableau d'articles
 
-## Bonnes pratiques implÃ©mentÃ©es
+## Bonnes pratiques implémentées
 
-- Validation Zod cÃ´tÃ© client
-- Gestion des erreurs rÃ©seau avec messages utilisateur
-- Ã‰tats loading/error/data pour une meilleure UX
+- Validation Zod côté client
+- Gestion des erreurs réseau avec messages utilisateur
+- États loading/error/data pour une meilleure UX
 - Variables d'environnement pour la configuration Supabase
-- Messages d'erreur clairs et comprÃ©hensibles
+- Messages d'erreur clairs et compréhensibles
 
 ## Versions
 
@@ -110,4 +110,4 @@ Les schÃ©mas Zod valident les donnÃ©es cÃ´tÃ© client avant l'envoi Ã  
 
 ## Documentation
 
-- \SUPABASE_SETUP.md\ : Guide complet pour configurer Supabase et crÃ©er la table
+- `SUPABASE_SETUP.md` : Guide complet pour configurer Supabase et créer la table
